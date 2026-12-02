@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дастархон & Фастфуд — Доставка дар Душанбе</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">🍽️</span>
+        <div>
+          <h1>Дастархон & Фастфуд</h1>
+          <p class="subtitle">Хӯрокҳои миллӣ, десерт, бокс ва фастфуд • Доставка: <b>20 сомонӣ</b></p>
+        </div>
+      </div>
+
+      <button id="openCartBtn" class="cart-btn" type="button">
+        Сабад (<span id="cartCount">0</span>) • <span id="cartTotalPreview">0</span> с.
+      </button>
+    </div>
+  </header>
+
+  <section class="info-banner">
+    <div class="container banner-grid">
+      <div class="info-card">
+        <h3>🚚 Шартҳои доставка</h3>
+        <p>Нархи умумии доставка дар дохили шаҳри Душанбе: <b>20 сомонӣ</b>. Вақти таҳвил: 30–50 дақиқа.</p>
+      </div>
+      <div class="info-card">
+        <h3>📍 Суроғаҳои филиалҳо</h3>
+        <ul class="address-list">
+          <li><b>Марказ:</b> ш. Душанбе, хиёбони Рӯдакӣ, 85</li>
+          <li><b>Сино / Садбарг:</b> ш. Душанбе, кӯчаи Б. Ғафуров, 24</li>
+          <li><b>Фирдавсӣ:</b> ш. Душанбе, кӯчаи Н. Муҳаммад, 12</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <div class="filters-bar">
+      <div class="category-tabs" id="categoryTabs">
+        <button class="tab-btn active" data-category="all">Ҳама</button>
+        <button class="tab-btn" data-category="national">Миллӣ</button>
+        <button class="tab-btn" data-category="box">Ягонкел Бокс</button>
+        <button class="tab-btn" data-category="fastfood">KFC & Додо Пицца</button>
+        <button class="tab-btn" data-category="dessert">Десерт</button>
+        <button class="tab-btn" data-category="drink">Нӯшокӣ & Bubble Tea / WeDrink</button>
+      </div>
+
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Ҷустуҷӯи хӯрок, пицца, бокс ё нӯшокӣ..."
+      />
+    </div>
+
+    <div id="menuGrid" class="menu-grid"></div>
+  </main>
+
+  <!-- Модали сабад (Корзина) -->
+  <div id="cartModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" id="closeCartBackdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2>Сабади шумо</h2>
+        <button id="closeCartBtn" class="close-btn" type="button">✕</button>
+      </div>
+
+      <div id="cartItems" class="cart-items"></div>
+
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Маблағи хӯрокҳо:</span>
+          <span><b id="subtotalAmount">0</b> сомонӣ</span>
+        </div>
+        <div class="summary-row">
+          <span>Доставка:</span>
+          <span><b id="deliveryFee">20</b> сомонӣ</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Ҳамагӣ барои пардохт:</span>
+          <span><b id="grandTotalAmount">20</b> сомонӣ</span>
+        </div>
+
+        <form id="orderForm" class="order-form">
+          <label>
+            Суроғаи таҳвил дар Душанбе:
+            <input type="text" id="customerAddress" required placeholder="Мас.: Рӯдакӣ 85, хонаи 12" />
+          </label>
+          <label>
+            Рақами телефон:
+            <input type="tel" id="customerPhone" required placeholder="+992 90 000 00 00" />
+          </label>
+          <button type="submit" class="primary-btn">Тасдиқи фармоиш</button>
+        </form>
+        <p id="orderStatus" class="order-status"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Дастархон & Фастфуд — Душанбе. Доставка доимӣ 20 сомонӣ.</p>
+      <p>Суроғаҳо: х. Рӯдакӣ 85 • к. Б. Ғафуров 24 • к. Н. Муҳаммад 12</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
